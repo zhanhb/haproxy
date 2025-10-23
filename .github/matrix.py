@@ -358,7 +358,7 @@ def main(ref_name):
 
     # macOS on dev branches
     if not is_stable:
-        os = "macos-26"     # development branch
+        os = "macos-26-intel"     # development branch
 
         TARGET = "osx"
         for CC in ["clang"]:
