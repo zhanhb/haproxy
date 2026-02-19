@@ -158,6 +158,7 @@ build_aws_lc () {
     if [ "$(cat ${BUILDSSL_DESTDIR}/.aws_lc-version)" != "${AWS_LC_VERSION}${fips_suffix}" ]; then
         mkdir -p "${BUILDSSL_TMPDIR}/aws-lc-${AWS_LC_VERSION}/"
         tar zxf "${BUILDSSL_TMPDIR}/aws-lc-${AWS_LC_VERSION}.tar.gz" -C "${BUILDSSL_TMPDIR}/aws-lc-${AWS_LC_VERSION}/" --strip-components=1
+        patch -f "${BUILDSSL_TMPDIR}/aws-lc-${AWS_LC_VERSION}/CMakeLists.txt" "${0%/*}/awslc-rpath.diff"
         (
            cd "${BUILDSSL_TMPDIR}/aws-lc-${AWS_LC_VERSION}/"
            mkdir -p build
@@ -171,7 +172,7 @@ build_aws_lc () {
            cmake -version
            cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_SHARED_LIBS=1 -DFIPS=${FIPS} \
                  -DDISABLE_GO=${disable_codegen} -DDISABLE_PERL=${disable_codegen} \
-                 -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON -DCMAKE_INSTALL_RPATH=${BUILDSSL_DESTDIR}/lib \
+                 -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON \
                  -DBUILD_TESTING=0 -DCMAKE_INSTALL_PREFIX=${BUILDSSL_DESTDIR} ..
            make -j$(nproc)
            make install
