@@ -149,7 +149,8 @@ int tcp_inspect_request(struct stream *s, struct channel *req, int an_bit)
 			goto resume_execution;
 		}
 	}
-	s->current_rule_list = ((!def_rules || s->current_rule_list == def_rules) ? rules : def_rules);
+	if (!s->current_rule_list || (s->current_rule_list != def_rules && s->current_rule_list != rules))
+		s->current_rule_list = (def_rules ? def_rules : rules);
 
   restart:
 	list_for_each_entry(rule, s->current_rule_list, list) {
@@ -368,7 +369,8 @@ int tcp_inspect_response(struct stream *s, struct channel *rep, int an_bit)
 			goto resume_execution;
 		}
 	}
-	s->current_rule_list = ((!def_rules || s->current_rule_list == def_rules) ? rules : def_rules);
+	if (!s->current_rule_list || (s->current_rule_list != def_rules && s->current_rule_list != rules))
+		s->current_rule_list = (def_rules ? def_rules : rules);
 
   restart:
 	list_for_each_entry(rule, s->current_rule_list, list) {
