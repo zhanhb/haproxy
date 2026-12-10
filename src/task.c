@@ -201,7 +201,7 @@ struct list *__tasklet_wakeup_after(struct list *head, struct tasklet *tl)
 	else {
 		if (_HA_ATOMIC_LOAD(&th_ctx->flags) & TH_FL_TASK_PROFILING)
 			tl->wake_date = now_mono_time();
-		LIST_APPEND(head, &tl->list);
+		LIST_INSERT(head, &tl->list);
 		_HA_ATOMIC_INC(&th_ctx->rq_total);
 	}
 	return &tl->list;
