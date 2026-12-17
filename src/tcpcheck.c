@@ -1479,11 +1479,11 @@ enum tcpcheck_eval_ret tcpcheck_eval_send(struct check *check, struct tcpcheck_r
 				hdr_value = ist2(b_orig(tmp), b_data(tmp));
 				if (!htx_add_header(htx, hdr->name, hdr_value))
 					goto error_htx;
+				/* the start-line may have been moved */
+				sl = DISGUISE(http_get_stline(htx));
 				if ((sl->flags & HTX_SL_F_HAS_AUTHORITY) && isteqi(hdr->name, ist("host"))) {
 					if (!http_update_authority(htx, sl, hdr_value))
 						goto error_htx;
-					/* the start-line may have been moved */
-					sl = http_get_stline(htx);
 				}
 				if (isteqi(hdr->name, ist("connection")))
 					connection_hdr = 1;
@@ -1516,6 +1516,8 @@ enum tcpcheck_eval_ret tcpcheck_eval_send(struct check *check, struct tcpcheck_r
 			clen = ist((!istlen(body) ? "0" : ultoa(istlen(body))));
 			if (!htx_add_header(htx, ist("Content-length"), clen))
 				goto error_htx;
+			/* the start-line may have been moved */
+			sl = DISGUISE(http_get_stline(htx));
 		}
 
 		if (!htx_add_endof(htx, HTX_BLK_EOH) ||
