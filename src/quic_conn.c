@@ -1862,8 +1862,6 @@ void qc_notify_err(struct quic_conn *qc)
 		/* Note: this creation will failed, but the upper layer will be informed
 		 * about this connection errors.
 		 */
-		if (conn_create_mux(qc->conn) < 0)
-			TRACE_ERROR("mux creation failed", QUIC_EV_CONN_IO_CB, qc);
 	}
 
 	TRACE_LEAVE(QUIC_EV_CONN_CLOSE, qc);
