@@ -460,6 +460,7 @@ static int hstream_build_http_help_resp(struct hstream *hs)
 	                    ist("200"), IST_NULL);
 	if (!sl)
 		goto err;
+	sl->info.res.status = 200;
 
 	if (!htx_add_header(htx, ist("Cache-Control"), ist("no-cache")) ||
 		!htx_add_header(htx, ist("Connection"), ist("close")) ||
@@ -481,7 +482,6 @@ static int hstream_build_http_help_resp(struct hstream *hs)
 	htx->flags |= HTX_FL_EOM;
 	hs->flags |= HS_ST_HTTP_EOM_SENT;
 	htx_to_buf(htx, buf);
-	sl->info.res.status = 200;
 	ret = 1;
 leave:
 	TRACE_LEAVE(HS_EV_HSTRM_SEND, hs);
@@ -519,6 +519,7 @@ static int hstream_build_http_100_continue_resp(struct hstream *hs)
 		TRACE_ERROR("could not add HTX start line", HS_EV_HSTRM_SEND, hs);
 		goto err;
 	}
+	sl->info.res.status = 100;
 
 	if (!htx_add_endof(htx, HTX_BLK_EOH)) {
 		TRACE_ERROR("could not add EOH HTX", HS_EV_HSTRM_RESP, hs);
@@ -526,7 +527,6 @@ static int hstream_build_http_100_continue_resp(struct hstream *hs)
 	}
 
 	htx_to_buf(htx, buf);
-	sl->info.res.status = 100;
 	ret = 1;
 leave:
 	TRACE_LEAVE(HS_EV_HSTRM_SEND, hs);
@@ -646,6 +646,7 @@ static int hstream_build_http_resp(struct hstream *hs)
 		TRACE_ERROR("could not add HTX start line", HS_EV_HSTRM_RESP, hs);
 		goto err;
 	}
+	sl->info.res.status = hs->req_code;
 
 	if ((hs->ka & 5) == 1) {
 		// HTTP/1.0 + KA
@@ -729,7 +730,6 @@ static int hstream_build_http_resp(struct hstream *hs)
 	}
 	htx_to_buf(htx, buf);
 
-	sl->info.res.status = hs->req_code;
 	ret = 1;
  leave:
 	TRACE_LEAVE(HS_EV_HSTRM_RESP, hs);
