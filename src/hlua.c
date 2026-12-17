@@ -7194,6 +7194,9 @@ __LJMP static int hlua_http_msg_set_body_len(lua_State *L)
 		/* add "Transfer-Encoding: chunked" header */
 		if (!http_add_header(htx, ist("Transfer-Encoding"), ist("chunked")))
 			goto failure;
+
+		/* the start-line may have been moved */
+		sl = DISGUISE(http_get_stline(htx));
 		msg->flags |= (HTTP_MSGF_VER_11|HTTP_MSGF_XFER_LEN|HTTP_MSGF_TE_CHNK);
 		sl->flags |= (HTX_SL_F_VER_11|HTX_SL_F_XFER_LEN|HTX_SL_F_XFER_ENC|HTX_SL_F_CHNK);
 
@@ -7226,6 +7229,9 @@ __LJMP static int hlua_http_msg_set_body_len(lua_State *L)
 		/* Now add Content-Length header */
 		if (!http_add_header(htx, ist("Content-Length"), ist(clen)))
 			goto failure;
+
+		/* the start-line may have been moved */
+		sl = DISGUISE(http_get_stline(htx));
 		msg->flags |= (HTTP_MSGF_VER_11|HTTP_MSGF_XFER_LEN|HTTP_MSGF_CNT_LEN);
 		sl->flags |= (HTX_SL_F_VER_11|HTX_SL_F_XFER_LEN|HTX_SL_F_CLEN);
 
@@ -8986,8 +8992,10 @@ __LJMP static int hlua_txn_forward_reply(lua_State *L, struct stream *s)
 		if (h1m.body_len == 0)
 			flags |= HTX_SL_F_BODYLESS;
 	}
-	sl->flags |= flags;
 
+	/* the start-line may have been moved */
+	sl = DISGUISE(http_get_stline(htx));
+	sl->flags |= flags;
 
 	if (!htx_add_endof(htx, HTX_BLK_EOH) ||
 	    (body_len && !htx_add_data_atonce(htx, ist2(body, body_len))))
