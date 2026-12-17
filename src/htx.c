@@ -102,7 +102,8 @@ struct htx_blk *htx_defrag(struct htx *htx, struct htx_blk *blk, uint32_t blkinf
 	}
 
 	htx->data = tmp->data;
-	htx->first = tmp->first;
+	if (htx->first != -1)
+		htx->first = tmp->first;
 	htx->head = tmp->head;
 	htx->tail = tmp->tail;
 	htx->head_addr = tmp->head_addr;
