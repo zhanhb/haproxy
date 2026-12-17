@@ -335,6 +335,9 @@ set_compression_response_header(struct comp_state *st, struct stream *s, struct 
 	if (!(msg->flags & HTTP_MSGF_TE_CHNK)) {
 		if (!http_add_header(htx, ist("Transfer-Encoding"), ist("chunked")))
 			goto error;
+
+		/* the start-line may have been moved */
+		sl = DISGUISE(http_get_stline(htx));
 		msg->flags |= HTTP_MSGF_TE_CHNK;
 		sl->flags |= (HTX_SL_F_XFER_ENC|HTX_SL_F_CHNK);
 	}
