@@ -1,6 +1,95 @@
 ChangeLog :
 ===========
 
+2026/12/17 : 3.0.33
+    - BUG/MEDIUM: mux-h1: Don't subscribe for sends while output is blocked
+    - BUG/MINOR: mux_quic: report conn error on RESET_STREAM fctl violation
+    - BUG/MEDIUM: mux_quic: account discarded data in connection flow control
+    - BUG/MINOR: mux_quic: account data in conn fctl on early detach
+    - BUG/MEDIUM: mux_quic: notify stream on RESET_STREAM reception
+    - BUG/MEDIUM: h3: fix end-of-input report on DATA wrapping
+    - BUG/MEDIUM: h3: fix incorrect DATA size block on DEM FULL
+    - BUG/MINOR: quic: rearm packet on packet received even non ack-eliciting
+    - BUG/MEDIUM: mux_quic: fix Rx flow control increment on RESET_STREAM
+    - BUG/MINOR: mux-h1: wake the connection up when a pending error can be sent
+    - BUG/MINOR: hlua/filters: Track the payload phase per channel
+    - BUG/MEDIUM: hlua/filters: make HTTPMessage.eom/may_recv relative to the filter's data
+    - MINOR: hlua/filters: Add HTTPMessage.closed() to check if input is closed
+    - BUG/MINOR: hlua/filters: Restrict HTTPMessage.set_eom/unset_eom to visible data
+    - BUG/MEDIUM: hlua/filters: Make Channel.may_recv relative to the filter's data
+    - BUG/MEDIUM: mux-h2: put BE conn back in idle list after deferred shut
+    - BUG/MEDIUM: mux-h2: don't block other streams while waiting for a tunnel
+    - BUG/MINOR: ocsp: Increment certificate_ocsp refcount in 'ssl_sock_copy_cert_key_and_chain'
+    - DOC: configuration: warn against using SSLKEYLOGFILE
+    - BUG/MINOR: http-ana: let s-maxage override a null max-age whatever their order
+    - BUG/MINOR: cache: also recognize directives in the form "token="
+    - BUG/MEDIUM: http-ana: do not let "public" cancel directives forbidding storage
+    - MINOR: http-ana: add a transaction flag for requests forbidding storage
+    - BUG/MINOR: http-ana: do not store responses to requests with "no-store"
+    - MINOR: mux-quic: add conn flag on glitch error set
+    - BUG/MINOR: mux-quic: fix crash on frame alloc failure after glitch error
+    - BUG/MINOR: mux-quic: fix crash with double qcc_set_error() on QCS free
+    - BUG/MINOR: deviceatlas: fix free() of an uninitialized cnew in checkinst
+    - BUG/MINOR: log: preserve NULL bytes of strings with "bin"
+    - BUG/MEDIUM: mux-h1: defer read0 while input is buffered
+    - DOC: config: Fix docroot description indentation
+    - BUG/MEDIUM: ssl: fix verify bypass on duplicated crt-list ssl configs
+    - BUG/MEDIUM: peers: do not clear the alive flag of a replacement session
+    - BUG/MINOR: pattern: do not index too large prefixes using the tree
+    - BUG/MEDIUM: ssl: ignore unexpected EOFs reported by the SSL library
+    - BUG/MEDIUM: peers: don't push updates before a reloaded process resyncs
+    - DOC: config: ssl_c_err, ssl_c_ca_err and ssl_c_ca_err_depth on resumed sessions
+    - CLEANUP: h3: adjust diverging prototype
+    - BUG/MINOR: mux-fcgi: reject 1xx interim responses from a FCGI server
+    - BUG/MEDIUM: bwlim: never stop the forwarding on the trailers
+    - BUG/MEDIUM: cache: don't store a close-delimited response cut by an error
+    - BUG/MEDIUM: cache: report the end of message via HTX after a zero-copy forwarding
+    - BUG/MINOR: mux-h2: emit the end of stream in h2_done_ff() on EOI without data
+    - BUG/MINOR: mux-h2: don't reject an empty DATA frame ending a bodyless response
+    - BUG/MINOR: h1-htx: don't remove data already queued on a chunk parsing error
+    - BUG/MINOR: chunk: stop chunk_str{,case}cmp() at the end of the string
+    - BUG/MINOR: ssl: report certificate DER conversion failures
+    - BUG/MINOR: ssl: fix GeneralizedTime timezone offset calculation
+    - BUG/MINOR: ssl: strip trailing attribute NULs from one-line DNs
+    - BUG/MINOR: ssl: reject truncated RFC2253 distinguished names
+    - BUG/MINOR: sink: omit the trailing NUL from drop reports
+    - BUG/MINOR: log: reject out-of-range syslog priorities
+    - BUG/MINOR: log: parse RFC 6587 frame lengths as int
+    - BUG/MEDIUM: queue: dequeue for servers that have no maxconn
+    - BUG/MEDIUM: queue: keep dequeuing after the batch limit is reached
+    - BUG/MEDIUM: lb_fwrr: don't remove a server from the tree during a lookup
+    - BUG/MINOR: lb_fwrr: commit the server state before inserting it
+    - BUG/MINOR: http-act: evaluate the replace-uri format before executing the regex
+    - BUG/MAJOR: http-act: reject CR/LF/NUL produced by the replace-* actions
+    - BUG/MEDIUM: http-act: reject back-references injected by the replace-* formats
+    - MEDIUM: htx: prevent <mark> to copy incomplete headers in htx_xfer_blks()
+    - BUG/MAJOR: htx: don't keep a stale block pointer to roll back htx_xfer_blks()
+    - BUG/MEDIUM: quic: enforce tune.ssl.lifetime and ticket clamping
+    - BUG/MEDIUM: ssl: avoid fetching curves before the transport handshake
+    - BUG/MEDIUM: ssl: guard curve fetches on failed connections too
+    - BUG/MEDIUM: server: let backups dequeue when no active server is left
+    - BUG/MEDIUM: cache: Do not retain incomplete secondary entry
+    - BUG/MINOR: tcp_act: clean err message for experimental attach-srv rule
+    - BUG/MEDIUM: connection: don't rebuild a partially sent PROXY line
+    - BUG/MINOR: rhttp: fix risk of colliding with eternity timer
+    - BUG/MEDIUM: rhttp: apply timeout connect when mounting subsequent conns
+    - BUG/MINOR: rhttp: prevent extra thread migration
+    - BUG/MEDIUM: rhttp: enforce the preconnect retry delay
+    - BUG/MINOR: server-state: reject HCHK_STATUS_UNKNOWN as check status
+    - BUG/MEDIUM: backend: queue the evicted idle conn under the idle lock
+    - BUG/MINOR: mux-h2: consider the direction when handling GOAWAY
+    - BUG/MINOR: mux-h2: ignore WINDOW_UPDATE frames on streams in error state
+    - BUG/MAJOR: mux-h2: do not try to append trailers to a stream in error
+    - BUG/MINOR: http: do not read past end in http_parse_qvalue()
+    - BUG/MEDIUM: payload: reject fragmented ClientHello in SNI/ALPN parse
+    - BUG/MINOR: task: keep the wakeup order in tasklet_wakeup_after()
+    - BUG/MINOR: http_ext: fix double "option forwarded" definition causing undefined behavior
+    - BUG/MEDIUM: vars: check smp_dup() in var_to_smp() and init str size/head
+    - BUG/MEDIUM: tcp-rules: do not skip defaults rules after ACL_TEST_MISS
+    - BUG/MINOR: mux-h1: don't announce more data when the output is blocked
+    - BUG/MINOR: http-ana: don't reset the client side abort flags on L7 retries
+    - BUG/MINOR: stream: test the right stream connectors to infinitely forward the response
+
 2026/11/26 : 3.0.32
     - BUG/MINOR: resolvers: display the template name instead of "server '(null)'"
     - MEDIUM: server: add a global setting "unresolvable-server-fqdn"
