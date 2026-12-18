@@ -1491,7 +1491,7 @@ enum act_return http_action_store_cache(struct act_rule *rule, struct proxy *px,
 	}
 
 	/* Do not cache objects if the headers are too big. */
-	if (hdrs_len > htx->size - global.tune.maxrewrite)
+	if (hdrs_len > global.tune.bufsize - sizeof(struct htx) - global.tune.maxrewrite)
 		goto out;
 
 	/* If the response has a secondary_key, fill its key part related to
