@@ -187,7 +187,7 @@ int chunk_htmlencode(struct buffer *dst, struct buffer *src)
 			l = snprintf(dst->area + dst->data, free, "&#%u;",
 				     (unsigned char)c);
 
-			if (free < l) {
+			if (l >= free) {
 				dst->data = olen;
 				return dst->data;
 			}
@@ -229,7 +229,7 @@ int chunk_asciiencode(struct buffer *dst, struct buffer *src, char qc)
 			l = snprintf(dst->area + dst->data, free, "<%02X>",
 				     (unsigned char)c);
 
-			if (free < l) {
+			if (l >= free) {
 				dst->data = olen;
 				return dst->data;
 			}
