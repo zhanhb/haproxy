@@ -8698,10 +8698,12 @@ static struct quic_tx_packet *qc_build_pkt(unsigned char **pos,
 		qel->pktns->rx.nb_aepkts_since_last_ack = 0;
 		qc->flags &= ~QUIC_FL_CONN_ACK_TIMER_FIRED;
 		if (tick_isset(qc->ack_expire)) {
-		    qc->ack_expire = TICK_ETERNITY;
-		    qc->idle_timer_task->expire = qc->idle_expire;
-		    task_queue(qc->idle_timer_task);
-		    TRACE_PROTO("ack timer cancelled", QUIC_EV_CONN_IDLE_TIMER, qc);
+			qc->ack_expire = TICK_ETERNITY;
+			if (qc->idle_timer_task) {
+				qc->idle_timer_task->expire = qc->idle_expire;
+				task_queue(qc->idle_timer_task);
+			}
+			TRACE_PROTO("ack timer cancelled", QUIC_EV_CONN_IDLE_TIMER, qc);
 		}
 	}
 
