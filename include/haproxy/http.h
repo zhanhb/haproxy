@@ -181,12 +181,12 @@ static inline struct http_uri_parser http_uri_parser_init(const struct ist uri)
  */
 static inline int http_header_has_forbidden_char(const struct ist ist, const char *start)
 {
-	do {
+	while (start < istend(ist)) {
 		if ((uint8_t)*start <= 0x0d &&
 		    (1U << (uint8_t)*start) & ((1<<13) | (1<<10) | (1<<0)))
 			return 1;
 		start++;
-	} while (start < istend(ist));
+	}
 	return 0;
 }
 
