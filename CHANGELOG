@@ -1,6 +1,48 @@
 ChangeLog :
 ===========
 
+2026/12/23 : 3.5.2
+    - BUG/MEDIUM: quic: fix corrupted datagram during handshake
+    - BUG/MEDIUM: h1-htx: fill start-line fields before adding headers
+    - BUG/MEDIUM: mux-fcgi: don't use the HTX head block as response start-line
+    - BUG/MEDIUM: mux-h1: don't lose chunking if T-E header doesn't fit in obuf
+    - BUG/MEDIUM: htx: preserve an unset first block position on defragmentation
+    - BUG/MAJOR: http-fetch: don't defrag the HTX message when fetching the body
+    - BUG/MEDIUM: flt_http_comp: refresh start-line after adding T-E header
+    - BUG/MEDIUM: flt-decomp: refresh start-line after adding T-E header
+    - BUG/MEDIUM: fcgi-app: refresh start-line after adding C-L header
+    - BUG/MEDIUM: hlua: refresh start-line after adding headers in HTX messages
+    - BUG/MINOR: tcpcheck: refresh start-line after adding headers to the request
+    - BUG/MINOR: haterm: set the response status before adding headers
+    - BUG/MINOR: flt_http_comp: disable fast-forwarding before altering headers
+    - REGTESTS: sample_fetches: verify fetching the body doesn't alter the message
+    - BUG/MEDIUM: chunk: compare buffer sizes to the usable size of trash chunks
+    - BUG/MEDIUM: http-ana: refresh the HTX message after the evaluation of rules
+    - BUG/MEDIUM: mux-h2/mux-quic: only swap rx buffers with the same size
+    - BUG/MEDIUM: cache: don't rely on the HTX size to check the headers size
+    - BUG/MINOR: stream: don't use small buffers in queue if they are not configured
+    - BUG/MEDIUM: mux-h2: fail on headers too large to fit in an empty buffer
+    - DOC: remove non existent fetches
+    - BUG/MAJOR: quic: set the negotiated version with its Initial keys
+    - BUG/MINOR: quic: send a CONNECTION_CLOSE on initial_source_connection_id mismatch
+    - MINOR: init: support -dd to force dumpable mode
+    - BUG/MAJOR: quic: only create the mux on error on the backend side
+    - REGTESTS: quic: reproduce error notification before session accept
+    - BUG/MAJOR: quic: do not build a too small Initial packet on small cwnd
+    - BUG/MEDIUM: mux-h2: reserve the terminator after server-id header
+    - BUG/MEDIUM: ssl-ocsp: check OCSP_REQUEST size before encoding into trash
+    - BUG/MEDIUM: cli: copy the pending payload without swapping buffer structs
+    - BUG/MEDIUM: cache: stop advertising fast-forward when no data remains
+    - BUG/MINOR: buf: fix off-by-one in bl_deinit() leak check
+    - BUG/MINOR: buf: wrap a source offset equal to b_size() in b_move()
+    - BUG/MINOR: chunk: fix snprintf() truncation detection in encoders
+    - BUG/MINOR: hpack: make the Huffman padding mask unsigned
+    - MINOR: buf: make the varint decoder ubsan-safe
+    - REGTESTS: fcgi_end_of_request: avoid a reset race in end-of-request test
+    - BUG/MEDIUM: http-ana: always reset analyse_exp after data forwarding
+    - BUG/MAJOR: quic: do not requeue a released idle timer task on ACK
+    - BUG/MAJOR: mux-h2: don't emit a pending RST_STREAM during fast-forward
+
 2026/12/17 : 3.5.1
     - BUG/MINOR: quic: do not use the FD of another thread group's listener
     - BUG/MEDIUM: cache: do not store unused HTX blocks with the headers
