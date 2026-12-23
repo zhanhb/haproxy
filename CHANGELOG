@@ -1,6 +1,20 @@
 ChangeLog :
 ===========
 
+2026/12/23 : 2.6.39
+    - BUG/MEDIUM: http: make http_has_forbidden_char() accept empty strings
+    - BUG/MEDIUM: h1-htx: fill start-line fields before adding headers
+    - BUG/MEDIUM: mux-fcgi: don't use the HTX head block as response start-line
+    - BUG/MEDIUM: flt_http_comp: refresh start-line after adding T-E header
+    - BUG/MEDIUM: fcgi-app: refresh start-line after adding C-L header
+    - BUG/MEDIUM: hlua: refresh start-line after adding headers in HTX messages
+    - BUG/MINOR: tcpcheck: refresh start-line after adding headers to the request
+    - DOC: remove non existent fetches
+    - BUG/MEDIUM: mux-h2: reserve the terminator after server-id header
+    - BUG/MINOR: chunk: fix snprintf() truncation detection in encoders
+    - BUG/MINOR: hpack: make the Huffman padding mask unsigned
+    - MINOR: buf: make the varint decoder ubsan-safe
+
 2026/12/17 : 2.6.38
     - BUG/MEDIUM: mux-h1: Don't subscribe for sends while output is blocked
     - BUG/MEDIUM: h3: fix end-of-input report on DATA wrapping
