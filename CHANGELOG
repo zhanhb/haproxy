@@ -1,6 +1,29 @@
 ChangeLog :
 ===========
 
+2026/12/23 : 3.0.34
+    - BUG/MEDIUM: http: make http_has_forbidden_char() accept empty strings
+    - BUG/MEDIUM: quic: fix corrupted datagram during handshake
+    - BUG/MEDIUM: h1-htx: fill start-line fields before adding headers
+    - BUG/MEDIUM: mux-fcgi: don't use the HTX head block as response start-line
+    - BUG/MEDIUM: mux-h1: don't lose chunking if T-E header doesn't fit in obuf
+    - BUG/MEDIUM: flt_http_comp: refresh start-line after adding T-E header
+    - BUG/MEDIUM: fcgi-app: refresh start-line after adding C-L header
+    - BUG/MEDIUM: hlua: refresh start-line after adding headers in HTX messages
+    - BUG/MINOR: tcpcheck: refresh start-line after adding headers to the request
+    - DOC: remove non existent fetches
+    - BUG/MAJOR: quic: set the negotiated version with its Initial keys
+    - BUG/MINOR: quic: send a CONNECTION_CLOSE on initial_source_connection_id mismatch
+    - BUG/MEDIUM: mux-h2: reserve the terminator after server-id header
+    - BUG/MEDIUM: ssl-ocsp: check OCSP_REQUEST size before encoding into trash
+    - BUG/MEDIUM: cache: stop advertising fast-forward when no data remains
+    - BUG/MINOR: chunk: fix snprintf() truncation detection in encoders
+    - BUG/MINOR: hpack: make the Huffman padding mask unsigned
+    - MINOR: buf: make the varint decoder ubsan-safe
+    - BUG/MEDIUM: http-ana: always reset analyse_exp after data forwarding
+    - BUG/MAJOR: quic: only create the mux on error on the backend side
+    - BUG/MAJOR: quic: do not requeue a released idle timer task on ACK
+
 2026/12/17 : 3.0.33
     - BUG/MEDIUM: mux-h1: Don't subscribe for sends while output is blocked
     - BUG/MINOR: mux_quic: report conn error on RESET_STREAM fctl violation
