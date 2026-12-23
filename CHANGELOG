@@ -1,6 +1,9 @@
 ChangeLog :
 ===========
 
+2026/12/23 : 3.0.35
+    - BUG/MAJOR: quic: properly initialize the quic conn for frontends
+
 2026/12/23 : 3.0.34
     - BUG/MEDIUM: http: make http_has_forbidden_char() accept empty strings
     - BUG/MEDIUM: quic: fix corrupted datagram during handshake
